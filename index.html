@@ -201,6 +201,93 @@
   @keyframes blink { 50% { opacity: 0; } }
   body.intro-on { overflow: hidden; }
 
+  /* demos: everything scales with the frame width */
+  .demo { position: relative; aspect-ratio: 4 / 3; overflow: hidden; container-type: inline-size; }
+
+  /* plan checker demo */
+  .pc-demo { background: #f7f9fd; background-image: linear-gradient(#e6ecf7 1px, transparent 1px), linear-gradient(90deg, #e6ecf7 1px, transparent 1px); background-size: 20px 20px; }
+  .sld { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sld { transition: transform .7s cubic-bezier(.2, .9, .3, 1); }
+  .on-6 .sld { transform: translateY(-30%); }
+  .sld .draw { stroke-dasharray: 100; stroke-dashoffset: 100; transition: stroke-dashoffset 1.4s ease; }
+  .sld .txt { opacity: 0; transition: opacity .5s ease 1s; }
+  .on-1 .sld .draw { stroke-dashoffset: 0; }
+  .on-1 .sld .txt { opacity: 1; }
+  .sld .scan { opacity: 0; }
+  .on-2 .sld .scan { animation: scan 1.6s cubic-bezier(.4, 0, .6, 1) forwards; }
+  @keyframes scan { 0% { opacity: 1; transform: translateY(0); } 90% { opacity: 1; } 100% { opacity: 0; transform: translateY(300px); } }
+  .sld .hl { opacity: 0; transform-box: fill-box; transition: opacity .35s ease; }
+  .sld .hl rect { fill: rgba(47, 91, 255, .12); stroke: #2f5bff; stroke-width: 1.6; stroke-dasharray: 4 3; }
+  .sld .hl text { fill: #2f5bff; font-weight: 500; }
+  .on-3 .hl1, .on-4 .hl2, .on-5 .hl3 { opacity: 1; }
+  .on-7 .hl3 rect { fill: rgba(193, 18, 31, .14); stroke: #c1121f; stroke-dasharray: none; }
+  .on-7 .hl3 text { fill: #c1121f; }
+
+  .pc-status {
+    position: absolute; top: 3.5cqw; right: 3.5cqw; display: flex; align-items: center; gap: 1.6cqw;
+    font: 500 2.6cqw var(--mono); background: #fff; border: 1px solid #d5dcea; padding: 1.2cqw 2.4cqw; border-radius: 99px;
+    opacity: 0; transition: opacity .3s;
+  }
+  .on-2 .pc-status { opacity: 1; }
+  .on-6 .pc-status { opacity: 0; }
+  .spin { width: 2.6cqw; height: 2.6cqw; border-radius: 50%; border: .5cqw solid #c9d3ea; border-top-color: #2f5bff; animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .pc-result {
+    position: absolute; left: 4cqw; right: 4cqw; bottom: 4cqw;
+    background: #fff; border: 1.5px solid var(--ink); border-radius: 2.4cqw; padding: 3cqw 3.4cqw 2cqw;
+    box-shadow: 0 2cqw 5cqw rgba(23, 20, 31, .22);
+    font-size: 2.9cqw; transform: translateY(120%); transition: transform .7s cubic-bezier(.2, .9, .3, 1.1);
+  }
+  .on-6 .pc-result { transform: none; }
+  .pc-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 1.4cqw; font-size: 3.3cqw; }
+  .pc-badge { font: 500 2.4cqw var(--mono); color: #fff; background: #c1121f; padding: .6cqw 1.8cqw; border-radius: 99px; opacity: 0; transform: scale(.6); transition: .3s; }
+  .on-7 .pc-badge { opacity: 1; transform: none; }
+  .pc-row { display: grid; grid-template-columns: 1.1fr 1fr 1fr .3fr; padding: .9cqw 1.2cqw; border-radius: 1cqw; font-family: var(--mono); font-size: 2.7cqw; opacity: 0; transform: translateX(-3cqw); transition: .4s; }
+  .pc-row span:first-child { font-family: var(--sans); font-weight: 500; }
+  .pc-th { color: #8a8fa3; font-size: 2.3cqw; text-transform: uppercase; letter-spacing: .05em; }
+  .pc-th span:first-child { font-family: var(--mono); font-weight: 400; }
+  .on-6 .pc-row { opacity: 1; transform: none; }
+  .on-6 .pc-row:nth-child(3) { transition-delay: .25s; } .on-6 .pc-row:nth-child(4) { transition-delay: .4s; }
+  .on-6 .pc-row:nth-child(5) { transition-delay: .55s; } .on-6 .pc-row:nth-child(6) { transition-delay: .7s; }
+  .ok { color: #1f9d55; font-weight: 700; } .no { color: #c1121f; font-weight: 700; }
+  .on-7 .pc-bad { background: #fde8ea; color: #9b0f1a; animation: shake .45s; }
+  @keyframes shake { 25% { transform: translateX(-1cqw); } 50% { transform: translateX(1cqw); } 75% { transform: translateX(-.5cqw); } }
+
+  /* pathfinder demo */
+  .pf-demo { background: #f6efe6; display: flex; flex-direction: column; font-family: var(--sans); }
+  .pf-nav { display: flex; justify-content: space-between; align-items: center; padding: 1.8cqw 4cqw; border-bottom: 1px solid #e3d8c8; }
+  .pf-logo { font: 500 3.4cqw var(--serif); } .pf-logo b { color: #990000; }
+  .pf-tab { font: 2.2cqw var(--mono); border: 1px solid var(--ink); border-radius: 99px; padding: .5cqw 1.8cqw; }
+  .pf-hero { background: #990000; color: #f6efe6; padding: 4cqw 4cqw 4.4cqw; transition: padding .6s ease; }
+  .pf-eyebrow { font: 2.1cqw var(--mono); opacity: .75; letter-spacing: .08em; }
+  .pf-h { font: 400 7.6cqw/1.02 var(--serif); letter-spacing: -.02em; margin: 2cqw 0 3.4cqw; max-height: 20cqw; overflow: hidden; transition: max-height .6s ease, margin .6s ease, opacity .4s; }
+  .pf-h i { color: #ffcc00; }
+  .pf-search { display: flex; align-items: center; justify-content: space-between; background: #f6efe6; color: var(--ink); border-radius: 99px; padding: 1cqw 1cqw 1cqw 3cqw; font-size: 3cqw; }
+  .pf-q { white-space: nowrap; overflow: hidden; }
+  .pf-caret { display: inline-block; width: .35cqw; height: 3.4cqw; background: #990000; vertical-align: -0.6cqw; margin-left: .3cqw; animation: blink 1s steps(1) infinite; }
+  .pf-btn { flex-shrink: 0; font: 500 2.3cqw var(--mono); background: #ffcc00; padding: 1.5cqw 2.8cqw; border-radius: 99px; transition: transform .15s; }
+  .on-1 .pf-btn { transform: scale(.9); }
+  .on-2 .pf-btn { transform: none; }
+  .on-2 .pf-hero { padding-top: 2.6cqw; padding-bottom: 3cqw; }
+  .on-2 .pf-h { max-height: 0; margin: 0 0 1.6cqw; opacity: 0; }
+  .on-2 .pf-eyebrow { margin-bottom: 0; }
+  .pf-results { position: relative; flex: 1; padding: 2.4cqw 4cqw; display: flex; flex-direction: column; gap: 1.4cqw; }
+  .pf-loading { position: absolute; left: 50%; top: 40%; display: flex; gap: 1.2cqw; transform: translateX(-50%); opacity: 0; transition: opacity .2s; }
+  .pf-loading i { width: 1.8cqw; height: 1.8cqw; border-radius: 50%; background: #990000; animation: bounce .9s infinite; }
+  .pf-loading i:nth-child(2) { animation-delay: .15s; } .pf-loading i:nth-child(3) { animation-delay: .3s; }
+  @keyframes bounce { 0%, 80%, 100% { transform: scale(.5); opacity: .4; } 40% { transform: none; opacity: 1; } }
+  .on-2 .pf-loading { opacity: 1; } .on-3 .pf-loading { opacity: 0; }
+  .pf-card { display: grid; grid-template-columns: 6.4cqw 1fr; gap: 2.4cqw; align-items: start; background: #fff; border: 1px solid #e3d8c8; border-radius: 2cqw; padding: 1.5cqw 2.4cqw; opacity: 0; transform: translateY(4cqw); transition: opacity .45s, transform .45s cubic-bezier(.2, .9, .3, 1.2); }
+  .on-3 .pf-card { opacity: 1; transform: none; }
+  .on-3 .pf-card:nth-child(3) { transition-delay: .18s; } .on-3 .pf-card:nth-child(4) { transition-delay: .36s; }
+  .pf-av { width: 6.4cqw; height: 6.4cqw; border-radius: 50%; background: #990000; color: #ffcc00; display: grid; place-items: center; font: 600 2.6cqw var(--sans); }
+  .pf-card:nth-child(3) .pf-av { background: #ffcc00; color: #990000; } .pf-card:nth-child(4) .pf-av { background: var(--ink); color: #f6efe6; }
+  .pf-name { font: 600 3.2cqw/1.2 var(--serif); }
+  .pf-dept { font: 2.1cqw var(--mono); color: #8a7f70; margin-bottom: .3cqw; }
+  .pf-why { font-size: 2.35cqw; line-height: 1.4; color: #5b5666; }
+  .pf-why b { color: #990000; font-weight: 600; }
+
   @media (prefers-reduced-motion: reduce) {
     .strip div { animation: none; }
     .reveal { opacity: 1; transform: none; }
@@ -274,7 +361,68 @@
       <div class="panel">
         <div class="frame">
           <div class="bar"><i></i><i></i><i></i></div>
-          <img src="images/plan-checker.png" alt="Plan Checker interface: enter CPS application values, upload a single-line diagram PDF, and compare">
+          <div class="demo pc-demo" id="pcDemo" role="img" aria-label="Animated demo: the Plan Checker scans a single-line diagram, extracts voltage, phase, wires and service amps, and flags a 200A vs 100A mismatch against the application">
+            <svg class="sld" viewBox="0 0 400 300" fill="none" stroke="#1d2b44" stroke-width="2" stroke-linecap="round" font-family="JetBrains Mono, monospace">
+              <!-- sheet + title block -->
+              <rect x="8" y="8" width="384" height="284" stroke-width="1.5" class="draw" pathLength="100"/>
+              <path d="M260 252h132M260 252v40" stroke-width="1.2" class="draw" pathLength="100"/>
+              <text x="268" y="268" class="txt" font-size="8.5" fill="#1d2b44" stroke="none">SINGLE LINE DIAGRAM</text>
+              <text x="268" y="282" class="txt" font-size="8" fill="#6b7590" stroke="none">SHEET E-1 · REV A</text>
+
+              <!-- utility transformer -->
+              <circle cx="110" cy="34" r="11" class="draw" pathLength="100"/>
+              <circle cx="110" cy="50" r="11" class="draw" pathLength="100"/>
+              <text x="128" y="38" class="txt" font-size="8" fill="#6b7590" stroke="none">UTILITY XFMR</text>
+              <path d="M110 61v31" class="draw" pathLength="100"/>
+              <text x="128" y="80" class="txt" font-size="9.5" fill="#1d2b44" stroke="none">SERVICE:</text>
+              <text x="182" y="80" class="txt" font-size="9.5" fill="#1d2b44" stroke="none">120/240V</text>
+              <text x="240" y="80" class="txt" font-size="9.5" fill="#1d2b44" stroke="none">1Ø, 3W</text>
+
+              <!-- meter -->
+              <circle cx="110" cy="108" r="16" class="draw" pathLength="100"/>
+              <text x="105" y="112" class="txt" font-size="11" fill="#1d2b44" stroke="none">M</text>
+              <text x="134" y="112" class="txt" font-size="8" fill="#6b7590" stroke="none">METER SOCKET</text>
+              <path d="M110 124v24" class="draw" pathLength="100"/>
+
+              <!-- main breaker -->
+              <path d="M110 148l12 18M110 166v24" class="draw" pathLength="100"/>
+              <circle cx="110" cy="148" r="2.5" fill="#1d2b44" class="txt"/>
+              <circle cx="110" cy="166" r="2.5" fill="#1d2b44" class="txt"/>
+              <text x="134" y="162" class="txt" font-size="9.5" fill="#1d2b44" stroke="none">MAIN BKR</text>
+              <text x="190" y="162" class="txt" font-size="9.5" fill="#1d2b44" stroke="none">200A/2P</text>
+
+              <!-- panel -->
+              <rect x="70" y="190" width="80" height="40" rx="2" class="draw" pathLength="100"/>
+              <text x="83" y="207" class="txt" font-size="8.5" fill="#1d2b44" stroke="none">PANEL "A"</text>
+              <text x="83" y="220" class="txt" font-size="7.5" fill="#6b7590" stroke="none">225A BUS</text>
+              <path d="M150 200h40M150 212h50M150 224h40" class="draw" pathLength="100"/>
+              <path d="M190 196v8M200 208v8M190 220v8" class="draw" pathLength="100"/>
+              <text x="208" y="203" class="txt" font-size="7" fill="#6b7590" stroke="none">LTG</text>
+              <text x="208" y="215" class="txt" font-size="7" fill="#6b7590" stroke="none">HVAC</text>
+              <text x="208" y="227" class="txt" font-size="7" fill="#6b7590" stroke="none">RCPT</text>
+              <path d="M110 230v24M98 254h24M102 259h16M106 264h8" class="draw" pathLength="100"/>
+
+              <!-- ocr highlights -->
+              <g class="hl hl1"><rect x="178" y="69" width="54" height="15" rx="3"/><text x="178" y="64" font-size="7.5" stroke="none">VOLTAGE</text></g>
+              <g class="hl hl2"><rect x="236" y="69" width="42" height="15" rx="3"/><text x="236" y="64" font-size="7.5" stroke="none">PHASE · WIRES</text></g>
+              <g class="hl hl3 bad"><rect x="186" y="151" width="50" height="15" rx="3"/><text x="242" y="162" font-size="7.5" stroke="none">SERVICE AMPS</text></g>
+
+              <!-- scan bar -->
+              <g class="scan"><rect x="8" y="0" width="384" height="3" fill="#2f5bff" stroke="none"/><rect x="8" y="-26" width="384" height="26" fill="url(#scanfade)" stroke="none"/></g>
+              <defs><linearGradient id="scanfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2f5bff" stop-opacity="0"/><stop offset="1" stop-color="#2f5bff" stop-opacity=".22"/></linearGradient></defs>
+            </svg>
+
+            <div class="pc-status"><span class="spin"></span><span class="pc-status-txt">Reading SLD…</span></div>
+
+            <div class="pc-result">
+              <div class="pc-head"><b>Comparison results</b><span class="pc-badge">1 mismatch</span></div>
+              <div class="pc-row pc-th"><span>Field</span><span>Application</span><span>Plan</span><span></span></div>
+              <div class="pc-row"><span>Voltage</span><span>120/240V</span><span>120/240V</span><span class="ok">✓</span></div>
+              <div class="pc-row"><span>Phase</span><span>1Ø</span><span>1Ø</span><span class="ok">✓</span></div>
+              <div class="pc-row"><span>Wires</span><span>3W</span><span>3W</span><span class="ok">✓</span></div>
+              <div class="pc-row pc-bad"><span>Service</span><span>100A</span><span>200A</span><span class="no">✕</span></div>
+            </div>
+          </div>
         </div>
       </div>
       <div>
@@ -306,7 +454,32 @@
       <div class="panel">
         <div class="frame">
           <div class="bar"><i></i><i></i><i></i></div>
-          <img src="images/pathfinder.png" alt="Viterbi Pathfinder search page: Find the right Viterbi faculty">
+          <div class="demo pf-demo" id="pfDemo" role="img" aria-label="Animated demo: a user types a question into Viterbi Pathfinder and matching USC faculty appear with explanations">
+            <div class="pf-nav"><span class="pf-logo"><i>Viterbi</i> Pathfinder<b>•</b></span><span class="pf-tab">01 SEARCH</span></div>
+            <div class="pf-hero">
+              <div class="pf-eyebrow">[ 01 ] FACULTY SEARCH</div>
+              <div class="pf-h">Find the right <i>Viterbi</i> faculty.</div>
+              <div class="pf-search"><span class="pf-q"><span id="pfTyped"></span><span class="pf-caret"></span></span><span class="pf-btn">SEARCH →</span></div>
+            </div>
+            <div class="pf-results">
+              <div class="pf-loading"><i></i><i></i><i></i></div>
+              <div class="pf-card">
+                <div class="pf-av">AM</div>
+                <div><div class="pf-name">Andreas F. Molisch</div><div class="pf-dept">Electrical &amp; Computer Engineering</div>
+                <div class="pf-why"><b>Why:</b> ML for wireless channel prediction and localization.</div></div>
+              </div>
+              <div class="pf-card">
+                <div class="pf-av">UM</div>
+                <div><div class="pf-name">Urbashi Mitra</div><div class="pf-dept">Electrical &amp; Computer Engineering</div>
+                <div class="pf-why"><b>Why:</b> joint communication, sensing, and control.</div></div>
+              </div>
+              <div class="pf-card">
+                <div class="pf-av">MM</div>
+                <div><div class="pf-name">Mahta Moghaddam</div><div class="pf-dept">Electrical &amp; Computer Engineering</div>
+                <div class="pf-why"><b>Why:</b> microwave and radar sensing; wireless sensor networks.</div></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
       <div>
@@ -457,6 +630,58 @@
     });
   }, { threshold: 0.12 });
   document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  // project demos: each one is a list of [delay ms, step] that adds on-N classes, then loops
+  var still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function runDemo(el, steps, loopMs, before) {
+    var timers = [];
+    function play() {
+      timers.forEach(clearTimeout); timers = [];
+      for (var n = 1; n <= 9; n++) el.classList.remove("on-" + n);
+      if (before) before();
+      steps.forEach(function (s) {
+        timers.push(setTimeout(function () { typeof s[1] === "function" ? s[1]() : el.classList.add("on-" + s[1]); }, s[0]));
+      });
+      timers.push(setTimeout(play, loopMs));
+    }
+    // only start once it's on screen
+    var seen = new IntersectionObserver(function (es) {
+      if (es[0].isIntersecting) { seen.disconnect(); play(); }
+    }, { threshold: 0.35 });
+    seen.observe(el);
+  }
+
+  var pc = document.getElementById("pcDemo");
+  var pcTxt = pc.querySelector(".pc-status-txt");
+  if (still) {
+    for (var n = 1; n <= 7; n++) pc.classList.add("on-" + n);
+  } else {
+    runDemo(pc, [
+      [300, 1],
+      [2000, function () { pcTxt.textContent = "Running OCR…"; pc.classList.add("on-2"); }],
+      [3500, 3], [3900, function () { pcTxt.textContent = "Extracting fields…"; }],
+      [4200, 4], [4900, 5],
+      [6000, 6], [7600, 7]
+    ], 13000);
+  }
+
+  var pf = document.getElementById("pfDemo");
+  var pfTyped = document.getElementById("pfTyped");
+  var query = "Who uses machine learning for wireless sensing?";
+  if (still) {
+    pfTyped.textContent = query;
+    ["on-1", "on-2", "on-3"].forEach(function (c) { pf.classList.add(c); });
+  } else {
+    var typeSteps = [];
+    for (var k = 1; k <= query.length; k++) {
+      (function (k) { typeSteps.push([700 + k * 55, function () { pfTyped.textContent = query.slice(0, k); }]); })(k);
+    }
+    var done = 700 + query.length * 55;
+    runDemo(pf, typeSteps.concat([
+      [done + 500, 1], [done + 750, 2], [done + 1900, 3]
+    ]), done + 9000, function () { pfTyped.textContent = ""; });
+  }
 
   // typing intro
   (function () {
