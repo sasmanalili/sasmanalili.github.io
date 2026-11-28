@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sascha Manalili</title>
+<meta name="description" content="Sascha Manalili — Computer Engineering & Computer Science at USC. Projects in ML, computer vision, and embedded systems.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..800;1,9..144,400..800&family=Space+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbf7f0;
+    --ink: #17141f;
+    --muted: #5b5666;
+    --line: #e6ded0;
+    --card: #ffffff;
+
+    --blue: #2f5bff;
+    --red: #c1121f;
+    --amber: #f4a019;
+    --violet: #7b3fe4;
+    --teal: #0f9d8a;
+    --green: #3a9d23;
+    --pink: #ff5d8f;
+
+    --serif: "Fraunces", Georgia, serif;
+    --sans: "Space Grotesk", system-ui, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, monospace;
+    --max: 1120px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg); color: var(--ink);
+    font: 17px/1.65 var(--sans);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  code { font: .88em var(--mono); background: #f1ebdf; padding: 1px 5px; border-radius: 4px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* nav */
+  nav {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(251, 247, 240, .8); backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 64px; }
+  .logo { font: italic 600 22px var(--serif); }
+  .logo span { color: var(--pink); }
+  .links { display: flex; gap: 8px; font-size: 15px; font-weight: 500; }
+  .links a { padding: 6px 14px; border-radius: 999px; transition: background .15s; }
+  .links a:hover { background: #efe7d8; }
+
+  /* hero */
+  .hero { position: relative; padding: 120px 0 110px; }
+  .blob { position: absolute; border-radius: 50%; filter: blur(70px); opacity: .45; z-index: -1; }
+  .b1 { width: 420px; height: 420px; background: var(--pink); top: -60px; right: -80px; }
+  .b2 { width: 360px; height: 360px; background: var(--amber); top: 180px; right: 240px; opacity: .35; }
+  .b3 { width: 320px; height: 320px; background: var(--blue); top: 60px; left: -160px; opacity: .25; }
+
+  .hello { font: 500 14px var(--mono); color: var(--muted); margin-bottom: 18px; }
+  .hello b { color: var(--pink); font-weight: 500; }
+  .name {
+    font-family: var(--serif); font-weight: 700; letter-spacing: -.035em;
+    font-size: clamp(56px, 11vw, 132px); line-height: .95;
+  }
+  .name em {
+    font-style: italic; font-weight: 500;
+    background: linear-gradient(100deg, var(--blue), var(--violet) 45%, var(--pink) 75%, var(--amber));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 9px 16px; border-radius: 999px; font-size: 15px; font-weight: 500;
+    background: var(--card); border: 1.5px solid var(--ink);
+  }
+  .pill .dot { width: 9px; height: 9px; border-radius: 50%; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 12px 22px; border-radius: 12px; font-size: 15px; font-weight: 600;
+    background: var(--card); border: 1.5px solid var(--ink);
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform .12s, box-shadow .12s;
+  }
+  .btn:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0 var(--ink); }
+  .btn.dark { background: var(--ink); color: var(--bg); }
+  .btn svg { width: 17px; height: 17px; }
+
+  /* marquee strip */
+  .strip {
+    background: var(--ink); color: var(--bg); overflow: hidden; white-space: nowrap;
+    font: 500 15px var(--mono); padding: 14px 0; transform: rotate(-1.2deg); margin: 0 -20px;
+  }
+  .strip div { display: inline-block; animation: slide 40s linear infinite; }
+  .strip span { margin: 0 22px; }
+  .strip i { font-style: normal; color: var(--amber); }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* projects */
+  #projects { padding: 110px 0 40px; }
+  .sec-title { font: 700 clamp(40px, 6vw, 64px)/1 var(--serif); letter-spacing: -.03em; margin-bottom: 64px; }
+  .sec-title em { font-style: italic; font-weight: 500; color: var(--blue); }
+
+  .feature {
+    display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center;
+    margin-bottom: 120px;
+  }
+  .feature.flip .panel { order: 2; }
+  .panel {
+    position: relative; border-radius: 24px; padding: 36px;
+    background: var(--c); border: 1.5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink);
+    overflow: hidden;
+  }
+  .panel::before {
+    content: ""; position: absolute; inset: 0; opacity: .18;
+    background-image: radial-gradient(#fff 1.2px, transparent 1.2px); background-size: 18px 18px;
+  }
+  .frame {
+    position: relative; border-radius: 12px; overflow: hidden; background: #fff;
+    border: 1.5px solid var(--ink); box-shadow: 0 20px 40px rgba(0,0,0,.25);
+    transform: rotate(-1.5deg); transition: transform .3s;
+  }
+  .feature.flip .frame { transform: rotate(1.5deg); }
+  .panel:hover .frame { transform: rotate(0) scale(1.02); }
+  .frame .bar { display: flex; gap: 6px; padding: 10px 12px; background: #f2eee6; border-bottom: 1.5px solid var(--ink); }
+  .frame .bar i { width: 10px; height: 10px; border-radius: 50%; background: #d8d0c2; }
+  .frame .bar i:nth-child(1) { background: #ff5f57; }
+  .frame .bar i:nth-child(2) { background: #febc2e; }
+  .frame .bar i:nth-child(3) { background: #28c840; }
+  .art { position: relative; aspect-ratio: 4 / 3; display: grid; place-items: center; }
+  .art svg { width: 82%; height: auto; }
+
+  .num { font: 500 14px var(--mono); color: var(--c); }
+  .feature h3 { font: 700 clamp(34px, 4vw, 46px)/1.05 var(--serif); letter-spacing: -.025em; margin: 10px 0 6px; }
+  .sub { font: italic 500 19px var(--serif); color: var(--muted); margin-bottom: 18px; }
+  .feature p { color: var(--muted); margin-bottom: 14px; }
+  .stats { display: flex; gap: 14px; margin: 22px 0; flex-wrap: wrap; }
+  .stat {
+    padding: 12px 18px; border-radius: 14px; border: 1.5px solid var(--ink);
+    background: color-mix(in srgb, var(--c) 14%, white);
+  }
+  .stat b { display: block; font: 700 30px/1.1 var(--serif); color: var(--ink); }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 18px; }
+  .chip {
+    font: 500 12.5px var(--mono); padding: 5px 11px; border-radius: 999px;
+    background: color-mix(in srgb, var(--c) 12%, white); color: color-mix(in srgb, var(--c) 75%, black);
+    border: 1px solid color-mix(in srgb, var(--c) 35%, white);
+  }
+
+  /* more projects */
+  .more-title { font: 700 36px var(--serif); letter-spacing: -.02em; margin-bottom: 28px; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card {
+    background: var(--card); border: 1.5px solid var(--ink); border-radius: 20px;
+    box-shadow: 5px 5px 0 var(--ink); overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translate(-3px, -3px); box-shadow: 8px 8px 0 var(--ink); }
+  .card .top { background: var(--c); height: 150px; display: grid; place-items: center; border-bottom: 1.5px solid var(--ink); position: relative; overflow: hidden; }
+  .card .top::before {
+    content: ""; position: absolute; inset: 0; opacity: .2;
+    background-image: radial-gradient(#fff 1.2px, transparent 1.2px); background-size: 16px 16px;
+  }
+  .card .top svg { width: 90px; height: 90px; position: relative; }
+  .card .body { padding: 22px; flex: 1; display: flex; flex-direction: column; }
+  .card .tag { font: 500 12px var(--mono); color: var(--c); text-transform: uppercase; letter-spacing: .05em; }
+  .card h4 { font: 700 23px var(--serif); margin: 4px 0 8px; letter-spacing: -.01em; }
+  .card p { font-size: 15px; color: var(--muted); flex: 1; }
+
+  footer { margin-top: 120px; padding: 48px 0; border-top: 1px solid var(--line); }
+  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
+  footer .big { font: italic 600 28px var(--serif); }
+  footer .links a { border: 1.5px solid var(--ink); }
+
+  /* scroll reveal */
+  .reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s ease, transform .8s ease; }
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* typing intro */
+  #intro {
+    position: fixed; inset: 0; z-index: 100; background: var(--ink); color: var(--bg);
+    display: grid; place-items: center; padding: 24px;
+    transition: clip-path .9s cubic-bezier(.7, 0, .2, 1);
+    clip-path: inset(0 0 0 0);
+  }
+  #intro.done { clip-path: inset(0 0 100% 0); }
+  #intro .typed { font: 700 clamp(44px, 9vw, 110px)/1 var(--serif); letter-spacing: -.03em; text-align: center; }
+  #intro .prompt { display: block; font: 500 15px var(--mono); color: var(--amber); margin-bottom: 18px; text-align: center; letter-spacing: 0; }
+  .caret {
+    display: inline-block; width: .08em; height: .85em; margin-left: .06em;
+    background: var(--pink); vertical-align: -0.06em; animation: blink 1s steps(1) infinite;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+  body.intro-on { overflow: hidden; }
+
+  @media (prefers-reduced-motion: reduce) {
+    .strip div { animation: none; }
+    .reveal { opacity: 1; transform: none; }
+  }
+  @media (max-width: 860px) {
+    .hero { padding: 80px 0 72px; }
+    .feature { grid-template-columns: 1fr; gap: 32px; margin-bottom: 88px; }
+    .feature.flip .panel { order: 0; }
+    .panel { padding: 22px; }
+    .grid { grid-template-columns: 1fr; }
+    .links a.hide-sm { display: none; }
+  }
+</style>
+</head>
+<body class="intro-on">
+
+<div id="intro" aria-hidden="true">
+  <div class="typed"><span class="prompt">&gt; whoami</span><span id="typed"></span><span class="caret"></span></div>
+</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo">Sascha<span>.</span></a>
+    <div class="links">
+      <a href="#projects">Projects</a>
+      <a href="SaschaManaliliResume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a class="hide-sm" href="https://github.com/sasmanalili" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
+  <div class="wrap">
+    <p class="hello"><b>//</b> hi, i'm</p>
+    <h1 class="name">Sascha<br><em>Manalili</em></h1>
+    <div class="meta">
+      <span class="pill"><span class="dot" style="background:var(--red)"></span>University of Southern California</span>
+      <span class="pill"><span class="dot" style="background:var(--amber)"></span>B.S. Computer Engineering &amp; Computer Science</span>
+      <span class="pill"><span class="dot" style="background:var(--teal)"></span>Class of 2027</span>
+    </div>
+    <div class="cta">
+      <a class="btn dark" href="#projects">See my projects ↓</a>
+      <a class="btn" href="SaschaManaliliResume.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+        Resume
+      </a>
+      <a class="btn" href="https://github.com/sasmanalili" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+        GitHub
+      </a>
+      <a class="btn" href="https://linkedin.com/in/sascha-manalili" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+        LinkedIn
+      </a>
+    </div>
+  </div>
+</header>
+
+<div class="strip" aria-hidden="true"><div>
+  <span>Python</span><i>✦</i><span>C++</span><i>✦</i><span>PyTorch</span><i>✦</i><span>OpenCV</span><i>✦</i><span>ESP32</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Flask</span><i>✦</i><span>Verilog</span><i>✦</i><span>AWS</span><i>✦</i><span>3D printing</span><i>✦</i>
+  <span>Python</span><i>✦</i><span>C++</span><i>✦</i><span>PyTorch</span><i>✦</i><span>OpenCV</span><i>✦</i><span>ESP32</span><i>✦</i><span>PostgreSQL</span><i>✦</i><span>Flask</span><i>✦</i><span>Verilog</span><i>✦</i><span>AWS</span><i>✦</i><span>3D printing</span><i>✦</i>
+</div></div>
+
+<section id="projects">
+  <div class="wrap">
+    <h2 class="sec-title reveal">Things I've <em>built</em>.</h2>
+
+    <!-- plan checker -->
+    <article class="feature reveal" style="--c:var(--blue)">
+      <div class="panel">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="images/plan-checker.png" alt="Plan Checker interface: enter CPS application values, upload a single-line diagram PDF, and compare">
+        </div>
+      </div>
+      <div>
+        <div class="num">01 — LADWP · deployed</div>
+        <h3>AI Plan Checker</h3>
+        <div class="sub">OCR + computer vision for electrical plan review</div>
+        <p>
+          Customers submit electrical plans as scanned PDFs, and reviewers used to check them against the application by
+          hand. This pipeline cleans up each page with OpenCV, runs Tesseract OCR, pulls out voltage, phase, wire count, and
+          service amperage, and flags anything that disagrees with the system of record.
+        </p>
+        <div class="stats">
+          <div class="stat"><b>98.2%</b><span>field accuracy</span></div>
+          <div class="stat"><b>69 → 98</b><span>after error analysis</span></div>
+        </div>
+        <p>
+          Most of the accuracy gain came from studying the failures. Examples: OCR misreading <code>1</code> as <code>[</code>,
+          ampere-frame ratings being mistaken for trip ratings, and utility-scale drawings that don't list customer amps.
+        </p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">OpenCV</span><span class="chip">Tesseract</span>
+          <span class="chip">Flask</span><span class="chip">SQL</span><span class="chip">pytest</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- pathfinder -->
+    <article class="feature flip reveal" style="--c:var(--red)">
+      <div class="panel">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <img src="images/pathfinder.png" alt="Viterbi Pathfinder search page: Find the right Viterbi faculty">
+        </div>
+      </div>
+      <div>
+        <div class="num">02 — Senior capstone · USC Viterbi</div>
+        <h3>Viterbi Pathfinder</h3>
+        <div class="sub">Semantic search across USC research</div>
+        <p>
+          A research discovery platform built with USC Viterbi. People describe what they're interested in, and Pathfinder
+          matches them to faculty based on their publications, awards, and patents, with a short explanation of why each
+          person is a fit.
+        </p>
+        <p>
+          Faculty work is embedded with sentence-transformers and stored in Postgres with pgvector, so search goes by meaning
+          instead of keywords. I lead the recurring stakeholder meetings with the school, turning open-ended requests into a
+          defined scope for our six-person team.
+        </p>
+        <div class="chips">
+          <span class="chip">Python</span><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span>
+          <span class="chip">pgvector</span><span class="chip">AWS</span><span class="chip">NLP</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- guitar -->
+    <article class="feature reveal" style="--c:var(--amber)">
+      <div class="panel">
+        <div class="frame">
+          <div class="bar"><i></i><i></i><i></i></div>
+          <!-- swap for a photo: <img src="images/guitar.jpg" alt="Self-playing guitar"> -->
+          <div class="art" style="background:#fff7e8">
+            <svg viewBox="0 0 240 180" fill="none" stroke-linecap="round">
+              <rect x="10" y="48" width="220" height="84" rx="8" fill="#5a3a1e"/>
+              <g stroke="#e9d5b0" stroke-width="2">
+                <path d="M55 48v84M100 48v84M140 48v84M175 48v84"/>
+              </g>
+              <g stroke="#f6efe2">
+                <path d="M10 60h220" stroke-width="1.2"/><path d="M10 72h220" stroke-width="1.4"/>
+                <path d="M10 84h220" stroke-width="1.6"/><path d="M10 96h220" stroke-width="1.9"/>
+                <path d="M10 108h220" stroke-width="2.2"/><path d="M10 120h220" stroke-width="2.6"/>
+              </g>
+              <rect x="68" y="20" width="22" height="20" rx="3" fill="#17141f"/><path d="M79 40v26" stroke="#17141f" stroke-width="3"/>
+              <rect x="112" y="20" width="22" height="20" rx="3" fill="#17141f"/><path d="M123 40v50" stroke="#17141f" stroke-width="3"/>
+              <rect x="150" y="20" width="22" height="20" rx="3" fill="#17141f"/><path d="M161 40v38" stroke="#17141f" stroke-width="3"/>
+              <circle cx="79" cy="72" r="6" fill="#f4a019" stroke="#17141f" stroke-width="2"/>
+              <circle cx="123" cy="96" r="6" fill="#f4a019" stroke="#17141f" stroke-width="2"/>
+              <circle cx="161" cy="84" r="6" fill="#f4a019" stroke="#17141f" stroke-width="2"/>
+              <path d="M30 155q12-14 24 0t24 0 24 0 24 0 24 0 24 0 24 0" stroke="#ff5d8f" stroke-width="3"/>
+              <text x="198" y="30" font-family="serif" font-size="26" fill="#7b3fe4">♪</text>
+              <text x="24" y="34" font-family="serif" font-size="20" fill="#2f5bff">♫</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="num">03 — USC Makers · project lead</div>
+        <h3>Self-Playing Guitar</h3>
+        <div class="sub">Six steppers, one ESP32, zero human hands</div>
+        <p>
+          A guitar that frets and picks all six strings by itself. An ESP32 drives six stepper motors through motor drivers,
+          and the C++ firmware keeps actuation timed to real-time audio so notes land on the beat.
+        </p>
+        <div class="stats">
+          <div class="stat"><b>6</b><span>stepper motors</span></div>
+          <div class="stat"><b>8</b><span>engineers led</span></div>
+        </div>
+        <p>
+          I led a team of eight across mechanical, electrical, and software work, and designed and taught club workshops on
+          embedded programming, electronics, and 3D printing.
+        </p>
+        <div class="chips">
+          <span class="chip">C++</span><span class="chip">ESP32</span><span class="chip">Stepper control</span>
+          <span class="chip">Embedded</span><span class="chip">3D printing</span>
+        </div>
+      </div>
+    </article>
+
+    <h3 class="more-title reveal">More projects</h3>
+    <div class="grid">
+      <div class="card reveal" style="--c:var(--violet)">
+        <div class="top">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#17141f" stroke-width="3" stroke-linejoin="round">
+            <rect x="30" y="12" width="40" height="52" rx="3" fill="#fff"/>
+            <path d="M34 26h32" stroke-dasharray="4 4"/>
+            <ellipse cx="50" cy="66" rx="40" ry="10" fill="#fff"/>
+            <circle cx="50" cy="40" r="7" fill="#7b3fe4"/><circle cx="50" cy="40" r="2.5" fill="#fff" stroke="none"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="tag">CV · Mechatronics</div>
+          <h4>Toppest Hat</h4>
+          <p>A top hat with an onboard vision model that detects when anyone is looking at it, and quietly extends up to 32 inches when no one is.</p>
+          <div class="chips"><span class="chip">Computer vision</span><span class="chip">Motors</span></div>
+        </div>
+      </div>
+      <div class="card reveal" style="--c:var(--teal)">
+        <div class="top">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#17141f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M20 85h60M35 85V65l15-12 18 6" />
+            <circle cx="35" cy="65" r="5" fill="#fff"/><circle cx="50" cy="53" r="5" fill="#fff"/>
+            <path d="M68 59l10-4m-10 4l6 9" />
+            <circle cx="74" cy="28" r="9" fill="#fff"/><path d="M70 28h8M74 24v8" stroke-width="2.5"/>
+            <circle cx="28" cy="28" r="9" fill="#fff"/><path d="M24 28h8M28 24v8" stroke-width="2.5"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="tag">CAIS++ · Project lead</div>
+          <h4>Safe Multi-Agent RL</h4>
+          <p>Physics-informed multi-agent reinforcement learning for safe robotic manipulation, plus a multimodal engagement model trained on audio, video, and text.</p>
+          <div class="chips"><span class="chip">PyTorch</span><span class="chip">RL</span></div>
+        </div>
+      </div>
+      <div class="card reveal" style="--c:var(--green)">
+        <div class="top">
+          <svg viewBox="0 0 100 100" fill="none" stroke="#17141f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="12" y="12" width="76" height="76" rx="4" fill="#fff"/>
+            <path d="M12 36h28M60 12v24M36 60h40M60 60v28M36 36v24"/>
+            <path d="M22 78q8-20 20-12t22-22 14-20" stroke="#ff5d8f" stroke-dasharray="3 5"/>
+            <circle cx="22" cy="78" r="5" fill="#3a9d23"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="tag">Robotics</div>
+          <h4>Autonomous Maze Navigation</h4>
+          <p>A TurtleBot3 that localizes itself with a particle filter and solves a maze without collisions using RRT path planning.</p>
+          <div class="chips"><span class="chip">Python</span><span class="chip">TurtleBot3</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="big">Sascha Manalili</div>
+    <div class="links">
+      <a href="SaschaManaliliResume.pdf" target="_blank" rel="noopener">Resume</a>
+      <a href="https://github.com/sasmanalili" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/sascha-manalili" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // fade sections in as they scroll into view
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    });
+  }, { threshold: 0.12 });
+  document.querySelectorAll(".reveal").forEach(function (el) { io.observe(el); });
+
+  // typing intro
+  (function () {
+    var name = "Sascha Manalili";
+    var el = document.getElementById("typed");
+    var intro = document.getElementById("intro");
+    var finished = false;
+
+    function finish() {
+      if (finished) return;
+      finished = true;
+      el.textContent = name;
+      intro.classList.add("done");
+      document.body.classList.remove("intro-on");
+    }
+
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+
+    // click or any key skips it
+    intro.addEventListener("click", finish);
+    addEventListener("keydown", finish, { once: true });
+
+    var i = 0;
+    function type() {
+      if (finished) return;
+      el.textContent = name.slice(0, ++i);
+      if (i < name.length) setTimeout(type, 70 + Math.random() * 60);
+      else setTimeout(finish, 900);
+    }
+    setTimeout(type, 700);
+  })();
+</script>
+
+</body>
+</html>
