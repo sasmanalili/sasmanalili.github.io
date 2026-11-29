@@ -63,6 +63,20 @@
   .b2 { width: 360px; height: 360px; background: var(--amber); top: 180px; right: 240px; opacity: .35; }
   .b3 { width: 320px; height: 320px; background: var(--blue); top: 60px; left: -160px; opacity: .25; }
 
+  .hero-grid { display: grid; grid-template-columns: 1fr 340px; gap: 56px; align-items: center; }
+  .hero-grid > * { min-width: 0; }
+  .portrait {
+    position: relative; margin: 0; border: 1.5px solid var(--ink); border-radius: 22px;
+    box-shadow: 8px 8px 0 var(--ink); transform: rotate(2.5deg); background: var(--card);
+    transition: transform .3s;
+  }
+  .portrait:hover { transform: rotate(0deg) scale(1.02); }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: 20px; }
+  .sticker {
+    position: absolute; left: -18px; bottom: 28px; transform: rotate(-8deg);
+    font: 600 14px var(--mono); background: var(--amber); color: var(--ink);
+    border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 14px; box-shadow: 3px 3px 0 var(--ink);
+  }
   .hello { font: 500 14px var(--mono); color: var(--muted); margin-bottom: 18px; }
   .hello b { color: var(--pink); font-weight: 500; }
   .name {
@@ -323,7 +337,11 @@
     .reveal { opacity: 1; transform: none; }
   }
   @media (max-width: 860px) {
-    .hero { padding: 80px 0 72px; }
+    .hero { padding: 56px 0 72px; }
+    .hero-grid { grid-template-columns: 1fr; gap: 36px; }
+    .portrait { order: -1; width: min(240px, 70%); }
+    .pill { font-size: 14px; }
+    .btn { padding: 10px 16px; }
     .feature { grid-template-columns: 1fr; gap: 32px; margin-bottom: 88px; }
     .feature.flip .panel { order: 0; }
     .panel { padding: 22px; }
@@ -350,25 +368,31 @@
 
 <header class="hero">
   <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div>
-  <div class="wrap">
-    <p class="hello"><b>//</b> hi, i'm</p>
-    <h1 class="name">Sascha<br><em>Manalili</em></h1>
-    <div class="meta">
-      <span class="pill"><span class="dot" style="background:var(--red)"></span>University of Southern California</span>
-      <span class="pill"><span class="dot" style="background:var(--amber)"></span>B.S. Computer Engineering &amp; Computer Science</span>
-      <span class="pill"><span class="dot" style="background:var(--teal)"></span>Class of 2027</span>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <p class="hello"><b>//</b> hi, i'm</p>
+      <h1 class="name">Sascha<br><em>Manalili</em></h1>
+      <div class="meta">
+        <span class="pill"><span class="dot" style="background:var(--red)"></span>University of Southern California</span>
+        <span class="pill"><span class="dot" style="background:var(--amber)"></span>B.S. Computer Engineering &amp; Computer Science</span>
+        <span class="pill"><span class="dot" style="background:var(--teal)"></span>Class of 2027</span>
+      </div>
+      <div class="cta">
+        <a class="btn dark" href="#projects">See my projects ↓</a>
+        <a class="btn" href="https://github.com/samanalili" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://linkedin.com/in/sascha-manalili" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
+          LinkedIn
+        </a>
+      </div>
     </div>
-    <div class="cta">
-      <a class="btn dark" href="#projects">See my projects ↓</a>
-      <a class="btn" href="https://github.com/samanalili" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0C17.3 4.7 18.3 5 18.3 5c.7 1.6.2 2.8.1 3.2.8.8 1.3 1.9 1.3 3.1 0 4.7-2.8 5.7-5.5 6 .4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
-        GitHub
-      </a>
-      <a class="btn" href="https://linkedin.com/in/sascha-manalili" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.4 20.5h-3.6v-5.6c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9v5.7H9.3V9h3.4v1.6c.5-.9 1.6-1.8 3.4-1.8 3.6 0 4.3 2.4 4.3 5.5v6.2zM5.3 7.4a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0 4.2zM7.1 20.5H3.5V9h3.6v11.5zM22.2 0H1.8C.8 0 0 .8 0 1.7v20.6c0 .9.8 1.7 1.8 1.7h20.4c1 0 1.8-.8 1.8-1.7V1.7C24 .8 23.2 0 22.2 0z"/></svg>
-        LinkedIn
-      </a>
-    </div>
+    <figure class="portrait">
+      <img src="images/headshot.jpg" alt="Sascha Manalili at USC" width="632" height="790">
+      <span class="sticker">✦ USC '27</span>
+    </figure>
   </div>
 </header>
 
