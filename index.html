@@ -63,17 +63,21 @@
   .b2 { width: 360px; height: 360px; background: var(--amber); top: 180px; right: 240px; opacity: .35; }
   .b3 { width: 320px; height: 320px; background: var(--blue); top: 60px; left: -160px; opacity: .25; }
 
-  .hero-grid { display: grid; grid-template-columns: 1fr 340px; gap: 56px; align-items: center; }
+  .hero-grid { display: grid; grid-template-columns: 1fr 400px; gap: 40px; align-items: center; }
   .hero-grid > * { min-width: 0; }
   .portrait {
-    position: relative; margin: 0; border: 1.5px solid var(--ink); border-radius: 22px;
-    box-shadow: 8px 8px 0 var(--ink); transform: rotate(2.5deg); background: var(--card);
+    position: relative; margin: 0; width: 330px; justify-self: start;
+    border: 1.5px solid var(--ink); border-radius: 50%;
+    box-shadow: 8px 8px 0 var(--ink); background: var(--card);
     transition: transform .3s;
   }
-  .portrait:hover { transform: rotate(0deg) scale(1.02); }
-  .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 35%; border-radius: 20px; }
+  .portrait:hover { transform: scale(1.03); }
+  .portrait img {
+    display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%;
+    object-fit: cover; object-position: 50% 28%;
+  }
   .sticker {
-    position: absolute; left: -18px; bottom: 28px; transform: rotate(-8deg);
+    position: absolute; left: -6px; bottom: 18px; transform: rotate(-10deg);
     font: 600 14px var(--mono); background: var(--amber); color: var(--ink);
     border: 1.5px solid var(--ink); border-radius: 999px; padding: 7px 14px; box-shadow: 3px 3px 0 var(--ink);
   }
@@ -339,7 +343,7 @@
   @media (max-width: 860px) {
     .hero { padding: 56px 0 72px; }
     .hero-grid { grid-template-columns: 1fr; gap: 36px; }
-    .portrait { order: -1; width: min(240px, 70%); }
+    .portrait { order: -1; width: min(220px, 62%); justify-self: center; }
     .pill { font-size: 14px; }
     .btn { padding: 10px 16px; }
     .feature { grid-template-columns: 1fr; gap: 32px; margin-bottom: 88px; }
