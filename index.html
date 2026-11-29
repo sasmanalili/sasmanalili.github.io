@@ -67,14 +67,13 @@
   .hero-grid > * { min-width: 0; }
   .portrait {
     position: relative; margin: 0; width: 330px; justify-self: start;
-    border: 1.5px solid var(--ink); border-radius: 50%;
-    box-shadow: 8px 8px 0 var(--ink); background: var(--card);
+    border: 1.5px solid var(--ink); border-radius: 50%; background: var(--card);
     transition: transform .3s;
   }
   .portrait:hover { transform: scale(1.03); }
   .portrait img {
     display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 50%;
-    object-fit: cover; object-position: 50% 28%;
+    object-fit: cover; object-position: 50% 50%;
   }
   .sticker {
     position: absolute; left: -6px; bottom: 18px; transform: rotate(-10deg);
@@ -394,7 +393,7 @@
       </div>
     </div>
     <figure class="portrait">
-      <img src="images/headshot.jpg" alt="Sascha Manalili at USC" width="632" height="790">
+      <img src="images/headshot.jpg" alt="Sascha Manalili at USC" width="560" height="560">
       <span class="sticker">✦ USC '27</span>
     </figure>
   </div>
